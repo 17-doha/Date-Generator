@@ -144,8 +144,8 @@ def train_cvae():
             print(f"Epoch [{epoch+1}/200] | Loss: {total_loss/n:.4f} | "
                   f"Recon: {total_recon/n:.4f} | KL: {total_kl/n:.4f}")
 
-    torch.save(model.state_dict(), os.path.join(BASE_DIR, 'models', 'cvae.pth'))
-    print("Saved CVAE model to models/cvae.pth")
+    torch.save(model.state_dict(), os.path.join(BASE_DIR, 'model', 'cvae.pth'))
+    print("Saved CVAE model to model/cvae.pth")
 
 if __name__ == "__main__":
     train_cvae()

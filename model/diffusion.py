@@ -232,8 +232,8 @@ def train_diffusion():
         if (epoch + 1) % 20 == 0:
             print(f"Epoch [{epoch+1}/200] | Loss: {total/len(loader):.4f}")
 
-    torch.save(model.state_dict(), os.path.join(BASE_DIR, 'models', 'diffusion.pth'))
-    print("Saved to models/diffusion.pth")
+    torch.save(model.state_dict(), os.path.join(BASE_DIR, 'model', 'diffusion.pth'))
+    print("Saved to model/diffusion.pth")
 
 
 if __name__ == "__main__":

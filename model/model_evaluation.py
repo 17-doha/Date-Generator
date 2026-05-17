@@ -62,7 +62,7 @@ def evaluate_model(model_name: str):
         return
 
     n_samples = len(X_test)
-    model_path = os.path.join(BASE_DIR, 'models', f'{model_name}.pth')
+    model_path = os.path.join(BASE_DIR, 'model', f'{model_name}.pth')
     
     if not os.path.exists(model_path):
         print(f"Error: Could not find model weights at {model_path}")
@@ -232,7 +232,7 @@ def generate_predictions(model_name: str, input_file_path: str, output_file_path
     df_cyc['Decade'] = decade_scaler.transform(df_cyc[['Decade']])
     
     X_input = torch.tensor(df_cyc.values.astype(np.float32)).to(device)
-    model_path = os.path.join(BASE_DIR, 'models', f'{model_name}.pth')
+    model_path = os.path.join(BASE_DIR, 'model', f'{model_name}.pth')
     n_samples = len(X_input)
     dates = []
     

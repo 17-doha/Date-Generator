@@ -117,9 +117,9 @@ def train_predictor():
         if (epoch + 1) % 20 == 0:
             print(f"Epoch [{epoch+1}/200] | Loss: {total_loss/len(train_loader):.4f}")
 
-    os.makedirs(os.path.join(BASE_DIR, 'models'), exist_ok=True)
-    torch.save(model.state_dict(), os.path.join(BASE_DIR, 'models', 'date_predictor.pth'))
-    print("Saved Date Predictor to models/date_predictor.pth")
+    os.makedirs(os.path.join(BASE_DIR, 'model'), exist_ok=True)
+    torch.save(model.state_dict(), os.path.join(BASE_DIR, 'model', 'date_predictor.pth'))
+    print("Saved Date Predictor to model/date_predictor.pth")
 
 if __name__ == "__main__":
     train_predictor()

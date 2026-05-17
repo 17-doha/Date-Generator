@@ -155,9 +155,9 @@ def train_cgan():
             avg_g = (total_g_loss * n_critic) / len(train_loader) # Scale back up for logging
             print(f"Epoch [{epoch+1}/200] | Tau: {current_tau:.2f} | D Loss: {avg_d:.4f} | G Loss: {avg_g:.4f}")
 
-    os.makedirs(os.path.join(BASE_DIR, 'models'), exist_ok=True)
-    torch.save(generator.state_dict(), os.path.join(BASE_DIR, 'models', 'cgan.pth'))
-    print("Saved CGAN model to models/cgan.pth")
+    os.makedirs(os.path.join(BASE_DIR, 'model'), exist_ok=True)
+    torch.save(generator.state_dict(), os.path.join(BASE_DIR, 'model', 'cgan.pth'))
+    print("Saved CGAN model to model/cgan.pth")
 
 if __name__ == "__main__":
     train_cgan()    

@@ -1,0 +1,15 @@
+name: Assignment2_doha_hemdan_202200701
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python>=3.8
+  - pandas>=2.0.0
+  - numpy>=1.24.0
+  - scikit-learn>=1.2.2
+  - joblib>=1.3.0
+  - pytorch>=2.0.0
+  - pip
+  - pip:
+    - feature-engine>=1.6.2

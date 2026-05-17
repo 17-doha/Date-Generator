@@ -10,19 +10,21 @@ This project focuses on generating synthetic dates (Day, Month, Year) that adher
 - **Discrete Diffusion (Absorbing State)**: A discrete score-matching diffusion model that corrupts sequences with a `MASK` token and learns to unmask them via a Seq-to-Seq Transformer architecture.
 
 ## Project Structure
-- `src/`: Source code including data processing, model architectures, and evaluation functions.
+- `model/`: Source code including data processing, model architectures, evaluation functions, and model weights.
   - `data_processing.py`: Prepares cyclical features and tokenizes raw dates.
   - `cgan.py`, `cvae.py`, `diffusion.py`, `date_predictor.py`: Generative model implementations.
   - `model_evaluation.py`: Condition-based accuracy evaluation and CLI inference pipeline.
+  - `predict.py`: CLI script for generating predictions.
+  - `*.pth`: Saved weights for the trained models.
 - `notebooks/`: Jupyter notebooks used for exploration, training loops, and evaluation.
-- `data/`: Contains raw text files (like `example_input.txt`), and processed `train`/`test` tensors.
-- `models/`: Saved `.pth` weights for the trained models.
+- `data/`: Contains raw text files (like `example_data.txt`), and processed `train`/`test` tensors.
 - `test/`: Directory for unit tests and validation scripts.
 
 ## Installation
-Ensure you have Python 3.8+ installed, then install dependencies:
+Ensure you have Python 3.8+ installed, then create the environment:
 ```bash
-pip install -r requirements.txt
+conda env create -f environment.yml
+conda activate Assignment2_doha_hemdan_202200701
 ```
 
 ## Usage
@@ -30,26 +32,22 @@ pip install -r requirements.txt
 ### 1. Data Processing
 First, process your raw dates into normalized features and tokens:
 ```bash
-python src/data_processing.py
+python model/data_processing.py
 ```
 
 ### 2. Evaluating a Model
 You can evaluate a trained model's constraint-satisfaction accuracy on the test set:
 ```python
-from model_evaluation import evaluate_model
+from model.model_evaluation import evaluate_model
 
 # Evaluate the discrete diffusion model
 evaluate_model("diffusion") 
 ```
 
-### 3. Generating Predictions
-To generate dates from a raw text file containing conditions (e.g., `[WED] [JAN] [False] [180]`):
-```python
-from model_evaluation import generate_predictions
+### 3. Generating Predictions (Inference CLI)
+To generate dates from a raw text file containing conditions (e.g., `[WED] [JAN] [False] [180]`), use the `predict.py` script. The default model is `diffusion`, but you can specify the model you want to use.
 
-generate_predictions(
-    model_name="date_predictor",
-    input_file_path="data/raw/example_input.txt"
-)
+```bash
+python model/predict.py -m diffusion -i data/raw/example_data.txt -o data/raw/test_output.txt
 ```
-This will output a `..._predictions.txt` file and print the condition-satisfaction accuracy for the newly generated dates.
+This will output a text file with the identical condition columns appended with the predicted date, as requested in the assignment requirements.
